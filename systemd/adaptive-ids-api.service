@@ -1,0 +1,22 @@
+[Unit]
+Description=Adaptive IDS API Server
+After=network.target
+Requires=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/adaptive-ids
+Environment=PATH=/opt/adaptive-ids/venv/bin
+Environment=FLASK_ENV=production
+Environment=FLASK_DEBUG=false
+ExecStart=/opt/adaptive-ids/venv/bin/gunicorn --workers 4 --bind 0.0.0.0:5000 api_server:app
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=adaptive-ids-api
+
+[Install]
+WantedBy=multi-user.target
